@@ -5,7 +5,7 @@
     "Name": "generate",
     "Start": "2013-01-02T00:00:00",
     "End": "2014-12-31T00:00:00",
-    "Cash": "100000"
+    "Cash": "25000"
   },
   "Symbol": "SPX",
   "Structure": {
@@ -33,12 +33,7 @@
         "StrikeSelector": {
           "Min": "48",
           "Max": "50",
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "48",
-          "Complex": null
+          "Delta": "48"
         },
         "LegGroupId": "0"
       },
@@ -48,14 +43,7 @@
         "OptionType": "Call",
         "ExpirationName": "exp1",
         "StrikeSelector": {
-          "Min": null,
-          "Max": null,
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": "leg_long_price - 5",
-          "StrikePrice": null,
-          "Delta": null,
-          "Complex": null
+          "MidPrice": "leg_long_price - 5"
         },
         "LegGroupId": "0"
       }
@@ -63,60 +51,50 @@
   },
   "Entry": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
     "Conditions": [],
     "VarDefines": {
-      "entry_debit": "(leg_long_price * leg_long_qty + leg_short_price * leg_short_qty) * 100",
-      "max_profit": "((leg_short_strike - leg_long_strike) * leg_long_qty - (leg_long_price * leg_long_qty + leg_short_price * leg_short_qty)) * 100",
-      "reward_risk": "(((leg_short_strike - leg_long_strike) * 100 * leg_long_qty) - (((leg_long_price * leg_long_qty) + (leg_short_price * leg_short_qty)) * 100)) / (((leg_long_price * leg_long_qty) + (leg_short_price * leg_short_qty)) * 100)"
+      "entry_debit": "(leg_long_price * leg_long_qty \u002B leg_short_price * leg_short_qty) * 100",
+      "max_profit": "((leg_short_strike - leg_long_strike) * leg_long_qty - (leg_long_price * leg_long_qty \u002B leg_short_price * leg_short_qty)) * 100",
+      "reward_risk": "(((leg_short_strike - leg_long_strike) * 100 * leg_long_qty) - (((leg_long_price * leg_long_qty) \u002B (leg_short_price * leg_short_qty)) * 100)) / (((leg_long_price * leg_long_qty) \u002B (leg_short_price * leg_short_qty)) * 100)"
     },
     "AbortConditions": [
       "leg_short_strike == leg_long_strike",
-      "(((leg_short_strike - leg_long_strike) * 100 * leg_long_qty ) - (((leg_long_price * leg_long_qty) + (leg_short_price * leg_short_qty)) * 100)) / (((leg_long_price * leg_long_qty) + (leg_short_price * leg_short_qty)) * 100) < 0.7"
+      "(((leg_short_strike - leg_long_strike) * 100 * leg_long_qty ) - (((leg_long_price * leg_long_qty) \u002B (leg_short_price * leg_short_qty)) * 100)) / (((leg_long_price * leg_long_qty) \u002B (leg_short_price * leg_short_qty)) * 100) \u003C 0.7"
     ],
     "ReentryDays": "0",
     "Concurrency": {
       "MaxPositionsInFlight": "10",
       "EntryShiftDays": "7"
-    },
-    "QtyMultiplier": null
+    }
   },
-  "Adjustment": null,
   "Exit": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
     "MaxDaysInTrade": "60",
     "ProfitTarget": "max_profit * 0.5",
     "StopLoss": "max_profit * 2",
-    "Conditions": [],
-    "VarDefines": null
+    "Conditions": []
   },
-  "ExternalData": null,
   "Settings": {
     "Core": {
       "LegSelectionConstraint": "UniqueInPosition",
-      "ExpirationSelectionConstraint": "AbortOnReuse",
-      "Margin": null
+      "ExpirationSelectionConstraint": "AbortOnReuse"
     },
     "Sim": {
       "FillModel": "AtMidPrice",
       "SlippageAmt": "0",
       "Commission": {
         "CommissionModel": "FixedFee",
-        "OptionFee": "1.5",
-        "DeribitCommissionSettings": null
+        "OptionFee": "1.5"
       },
       "PositionMonitor": {
         "TraceCollectionInterval": "Daily"
       }
-    },
-    "User": null
-  },
-  "MesoSimVersion": null
+    }
+  }
 }

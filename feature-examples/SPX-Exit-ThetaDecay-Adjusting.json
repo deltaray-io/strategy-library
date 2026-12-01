@@ -1,11 +1,11 @@
 {
-  "StrategyName": "[SPX-Exit-ThetaDecay-Adjusting]",
+  "StrategyName": "[FEAT-Exit-ThetaDecay-Adjusting]",
   "Description": "",
   "Backtest": {
     "Name": "generate",
     "Start": "2021-01-02T00:00:00",
     "End": "2021-12-31T00:00:00",
-    "Cash": "100000"
+    "Cash": "10000"
   },
   "Symbol": "SPX",
   "Structure": {
@@ -15,8 +15,7 @@
         "Name": "exp1",
         "DTE": "160",
         "Min": "140",
-        "Max": "190",
-        "Roots": null
+        "Max": "190"
       }
     ],
     "Legs": [
@@ -28,12 +27,7 @@
         "StrikeSelector": {
           "Min": "5",
           "Max": "15",
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "10",
-          "Complex": null
+          "Delta": "10"
         },
         "LegGroupId": "0"
       },
@@ -45,12 +39,7 @@
         "StrikeSelector": {
           "Min": "5",
           "Max": "15",
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "-1 * leg_short_call_delta",
-          "Complex": null
+          "Delta": "-1 * leg_short_call_delta"
         },
         "LegGroupId": "0"
       }
@@ -58,7 +47,6 @@
   },
   "Entry": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
@@ -67,67 +55,37 @@
       "initial_theta": "pos_theta"
     },
     "AbortConditions": [
-      "pos_theta < 50"
+      "pos_theta \u003C 50"
     ],
-    "ReentryDays": "0",
-    "Concurrency": null,
-    "QtyMultiplier": null
+    "ReentryDays": "0"
   },
   "Adjustment": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
     "ConditionalAdjustments": {
-      "pos_delta > 5": {
+      "pos_delta \u003E 5": {
         "MoveLegAdjustment": {
           "LegName": "short_put",
           "StrikeSelector": {
-            "Min": null,
-            "Max": null,
-            "BidPrice": null,
-            "AskPrice": null,
-            "MidPrice": null,
-            "StrikePrice": null,
-            "Delta": "-1 * leg_short_call_delta",
-            "Complex": null
-          },
-          "ExpirationName": null,
-          "Expirations": null,
-          "VarDefines": null
-        },
-        "RemoveLegsAdjustment": null,
-        "AddLegsAdjustment": null,
-        "UpdateVarsAdjustment": null
+            "Delta": "-1 * leg_short_call_delta"
+          }
+        }
       },
-      "pos_delta < -5": {
+      "pos_delta \u003C -5": {
         "MoveLegAdjustment": {
           "LegName": "short_call",
           "StrikeSelector": {
-            "Min": null,
-            "Max": null,
-            "BidPrice": null,
-            "AskPrice": null,
-            "MidPrice": null,
-            "StrikePrice": null,
-            "Delta": "-1 * leg_short_put_delta",
-            "Complex": null
-          },
-          "ExpirationName": null,
-          "Expirations": null,
-          "VarDefines": null
-        },
-        "RemoveLegsAdjustment": null,
-        "AddLegsAdjustment": null,
-        "UpdateVarsAdjustment": null
+            "Delta": "-1 * leg_short_put_delta"
+          }
+        }
       }
     },
     "MaxAdjustmentCount": "5"
   },
   "Exit": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
@@ -135,30 +93,24 @@
     "ProfitTarget": "pos_theta * 160 * 0.5",
     "StopLoss": "pos_theta * 160 * 0.5 * 3",
     "Conditions": [
-      "initial_theta > pos_theta * 4"
-    ],
-    "VarDefines": null
+      "initial_theta \u003E pos_theta * 4"
+    ]
   },
-  "ExternalData": null,
   "Settings": {
     "Core": {
       "LegSelectionConstraint": "UniqueInPosition",
-      "ExpirationSelectionConstraint": "AbortOnReuse",
-      "Margin": null
+      "ExpirationSelectionConstraint": "AbortOnReuse"
     },
     "Sim": {
       "FillModel": "AtMidPrice",
       "SlippageAmt": "0",
       "Commission": {
         "CommissionModel": "FixedFee",
-        "OptionFee": "1.5",
-        "DeribitCommissionSettings": null
+        "OptionFee": "1.5"
       },
       "PositionMonitor": {
         "TraceCollectionInterval": "Daily"
       }
-    },
-    "User": null
-  },
-  "MesoSimVersion": null
+    }
+  }
 }

@@ -1,0 +1,139 @@
+{
+  "StrategyName": "[SPX-0DTE-BreakevenIronCondor]",
+  "Description": "",
+  "Backtest": {
+    "Name": "generate",
+    "Start": "2023-01-02T00:00:00",
+    "End": "2023-12-31T00:00:00",
+    "Cash": "50000"
+  },
+  "Symbol": "SPX",
+  "Structure": {
+    "Name": "Iron Condor",
+    "Expirations": [
+      {
+        "Name": "0dte",
+        "DTE": "0",
+        "Min": "0",
+        "Max": "0"
+      }
+    ],
+    "Legs": [
+      {
+        "Name": "short_put",
+        "Qty": "-1",
+        "OptionType": "Put",
+        "ExpirationName": "0dte",
+        "StrikeSelector": {
+          "Min": "10",
+          "Max": "15",
+          "Delta": "12"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "long_put",
+        "Qty": "1",
+        "OptionType": "Put",
+        "ExpirationName": "0dte",
+        "StrikeSelector": {
+          "Min": "leg_short_put_strike - 30",
+          "Max": "leg_short_put_strike - 30",
+          "StrikePrice": "leg_short_put_strike - 30"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "short_call",
+        "Qty": "-1",
+        "OptionType": "Call",
+        "ExpirationName": "0dte",
+        "StrikeSelector": {
+          "Min": "10",
+          "Max": "15",
+          "Delta": "12"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "long_call",
+        "Qty": "1",
+        "OptionType": "Call",
+        "ExpirationName": "0dte",
+        "StrikeSelector": {
+          "Min": "leg_short_call_strike \u002B 30",
+          "Max": "leg_short_call_strike \u002B 30",
+          "StrikePrice": "leg_short_call_strike \u002B 30"
+        },
+        "LegGroupId": "0"
+      }
+    ]
+  },
+  "Entry": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "30",
+      "BeforeMarketCloseMinutes": "60",
+      "Every": "30min"
+    },
+    "Conditions": [
+      "timing.minutes_after_open % 60 == 30 -- on the hour"
+    ],
+    "VarDefines": {
+      "condor_credit": "leg_short_put_price - leg_long_put_price \u002B leg_short_call_price - leg_long_call_price"
+    },
+    "AbortConditions": [],
+    "ReentryDays": "0",
+    "Concurrency": {
+      "MaxPositionsInFlight": "6",
+      "EntryShiftDays": "0"
+    }
+  },
+  "Adjustment": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "30",
+      "Every": "5min"
+    },
+    "ConditionalAdjustments": {
+      "leg_short_put_price - leg_long_put_price \u003E= condor_credit -- stop the put side": {
+        "RemoveLegsAdjustment": {
+          "LegNames": [
+            "short_put",
+            "long_put"
+          ]
+        }
+      },
+      "leg_short_call_price - leg_long_call_price \u003E= condor_credit -- stop the call side": {
+        "RemoveLegsAdjustment": {
+          "LegNames": [
+            "short_call",
+            "long_call"
+          ]
+        }
+      }
+    }
+  },
+  "Exit": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "30",
+      "Every": "5min"
+    },
+    "Conditions": []
+  },
+  "Settings": {
+    "Core": {
+      "LegSelectionConstraint": "UniqueInPosition",
+      "ExpirationSelectionConstraint": "AbortOnReuse"
+    },
+    "Sim": {
+      "FillModel": "AtMidPrice",
+      "SlippageAmt": "0",
+      "Commission": {
+        "CommissionModel": "FixedFee",
+        "OptionFee": "1.5"
+      },
+      "PositionMonitor": {
+        "TraceCollectionInterval": "Daily"
+      }
+    }
+  }
+}

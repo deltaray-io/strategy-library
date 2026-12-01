@@ -1,11 +1,11 @@
 {
-  "StrategyName": "[SPX-AddLegAdjustment]",
+  "StrategyName": "[FEAT-AddLegAdjustment]",
   "Description": "",
   "Backtest": {
     "Name": "generate",
     "Start": "2021-01-02T00:00:00",
     "End": "2021-12-31T00:00:00",
-    "Cash": "100000"
+    "Cash": "10000"
   },
   "Symbol": "SPX",
   "Structure": {
@@ -15,8 +15,7 @@
         "Name": "exp1",
         "DTE": "45",
         "Min": "35",
-        "Max": "55",
-        "Roots": null
+        "Max": "55"
       }
     ],
     "Legs": [
@@ -28,12 +27,7 @@
         "StrikeSelector": {
           "Min": "5",
           "Max": "15",
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "10",
-          "Complex": null
+          "Delta": "10"
         },
         "LegGroupId": "0"
       }
@@ -41,7 +35,6 @@
   },
   "Entry": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
@@ -50,20 +43,15 @@
       "short_put_initial_price": "leg_short_put_price"
     },
     "AbortConditions": [],
-    "ReentryDays": "0",
-    "Concurrency": null,
-    "QtyMultiplier": null
+    "ReentryDays": "0"
   },
   "Adjustment": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
     "ConditionalAdjustments": {
       "open_legs_cnt == 1": {
-        "MoveLegAdjustment": null,
-        "RemoveLegsAdjustment": null,
         "AddLegsAdjustment": {
           "Legs": [
             {
@@ -72,61 +60,41 @@
               "OptionType": "Put",
               "ExpirationName": "exp1",
               "StrikeSelector": {
-                "Min": null,
-                "Max": null,
-                "BidPrice": null,
-                "AskPrice": null,
-                "MidPrice": null,
-                "StrikePrice": "leg_short_put_strike + 25",
-                "Delta": null,
-                "Complex": null
+                "StrikePrice": "leg_short_put_strike \u002B 25"
               },
               "LegGroupId": "0"
             }
           ],
-          "Expirations": null,
           "AbortConditions": [
-            "leg_long_put_price > short_put_initial_price -- wait until long_put is cheaper than short_put"
-          ],
-          "VarDefines": null
-        },
-        "UpdateVarsAdjustment": null
+            "leg_long_put_price \u003E short_put_initial_price -- wait until long_put is cheaper than short_put"
+          ]
+        }
       }
-    },
-    "MaxAdjustmentCount": null
+    }
   },
   "Exit": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
     "MaxDaysInTrade": "30",
-    "ProfitTarget": null,
-    "StopLoss": null,
-    "Conditions": [],
-    "VarDefines": null
+    "Conditions": []
   },
-  "ExternalData": null,
   "Settings": {
     "Core": {
       "LegSelectionConstraint": "UniqueInPosition",
-      "ExpirationSelectionConstraint": "AbortOnReuse",
-      "Margin": null
+      "ExpirationSelectionConstraint": "AbortOnReuse"
     },
     "Sim": {
       "FillModel": "AtMidPrice",
       "SlippageAmt": "0",
       "Commission": {
         "CommissionModel": "FixedFee",
-        "OptionFee": "1.5",
-        "DeribitCommissionSettings": null
+        "OptionFee": "1.5"
       },
       "PositionMonitor": {
         "TraceCollectionInterval": "Daily"
       }
-    },
-    "User": null
-  },
-  "MesoSimVersion": null
+    }
+  }
 }

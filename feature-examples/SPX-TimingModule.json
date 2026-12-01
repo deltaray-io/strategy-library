@@ -1,11 +1,11 @@
 {
-  "StrategyName": "[SPX-TimingModule]",
+  "StrategyName": "[FEAT-TimingModule]",
   "Description": "Timing Module demonstration",
   "Backtest": {
     "Name": "StrongerJay",
     "Start": "2024-01-20T00:00:00",
     "End": "2024-02-28T00:00:00",
-    "Cash": "100000"
+    "Cash": "10000"
   },
   "Symbol": "SPX",
   "Structure": {
@@ -15,15 +15,11 @@
         "Name": "front",
         "DTE": "130",
         "Min": "120",
-        "Max": "140",
-        "Roots": null
+        "Max": "140"
       },
       {
         "Name": "back",
-        "DTE": "expiration_front_dte + 40",
-        "Min": null,
-        "Max": null,
-        "Roots": null
+        "DTE": "expiration_front_dte \u002B 40"
       }
     ],
     "Legs": [
@@ -33,14 +29,7 @@
         "OptionType": "Call",
         "ExpirationName": "front",
         "StrikeSelector": {
-          "Min": null,
-          "Max": null,
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": "underlying_price",
-          "Delta": null,
-          "Complex": null
+          "StrikePrice": "underlying_price"
         },
         "LegGroupId": "0"
       },
@@ -50,14 +39,7 @@
         "OptionType": "Call",
         "ExpirationName": "back",
         "StrikeSelector": {
-          "Min": null,
-          "Max": null,
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": "leg_short_call_strike",
-          "Delta": null,
-          "Complex": null
+          "StrikePrice": "leg_short_call_strike"
         },
         "LegGroupId": "0"
       }
@@ -65,58 +47,45 @@
   },
   "Entry": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
     "Conditions": [
-      "timing.trading_days_until(next_month, first) <= 1 -- Entry on the last day of the month"
+      "timing.trading_days_until(next_month, first) \u003C= 1 -- Entry on the last day of the month"
     ],
     "VarDefines": {
       "minutes_after_open": "timing.minutes_after_open"
     },
     "AbortConditions": [],
-    "ReentryDays": "1",
-    "Concurrency": null,
-    "QtyMultiplier": null
+    "ReentryDays": "1"
   },
-  "Adjustment": null,
   "Exit": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "60",
       "Every": "day"
     },
-    "MaxDaysInTrade": null,
-    "ProfitTarget": null,
-    "StopLoss": null,
     "Conditions": [
-      "timing.trading_days_until(monthly_opex) < 2 -- Exit one day before OPEX"
+      "timing.trading_days_until(monthly_opex) \u003C 2 -- Exit one day before OPEX"
     ],
     "VarDefines": {
       "days_in_trade": "timing.days_in_trade -- capture exact days in trade"
     }
   },
-  "ExternalData": null,
   "Settings": {
     "Core": {
       "LegSelectionConstraint": "FullyUnique",
-      "ExpirationSelectionConstraint": "AbortOnReuse",
-      "Margin": null
+      "ExpirationSelectionConstraint": "AbortOnReuse"
     },
     "Sim": {
       "FillModel": "AtMidPrice",
       "SlippageAmt": "0",
       "Commission": {
         "CommissionModel": "FixedFee",
-        "OptionFee": "1.5",
-        "DeribitCommissionSettings": null
+        "OptionFee": "1.5"
       },
       "PositionMonitor": {
         "TraceCollectionInterval": "Daily"
       }
-    },
-    "User": null
-  },
-  "MesoSimVersion": null
+    }
+  }
 }

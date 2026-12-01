@@ -1,0 +1,67 @@
+{
+  "StrategyName": "[SPX-1DTE-WeekendPutWrite]",
+  "Description": "",
+  "Backtest": {
+    "Name": "generate",
+    "Start": "2021-01-02T00:00:00",
+    "End": "2021-12-31T00:00:00",
+    "Cash": "100000"
+  },
+  "Symbol": "SPX",
+  "Structure": {
+    "Name": "Short Put",
+    "Expirations": [
+      {
+        "Name": "monday",
+        "DTE": "3",
+        "Min": "3",
+        "Max": "3"
+      }
+    ],
+    "Legs": [
+      {
+        "Name": "short_put",
+        "Qty": "-1",
+        "OptionType": "Put",
+        "ExpirationName": "monday",
+        "StrikeSelector": {
+          "StrikePrice": "underlying_price"
+        },
+        "LegGroupId": "0"
+      }
+    ]
+  },
+  "Entry": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "15",
+      "Every": "fri"
+    },
+    "Conditions": [],
+    "AbortConditions": [],
+    "ReentryDays": "1"
+  },
+  "Exit": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "15",
+      "Every": "day"
+    },
+    "Conditions": []
+  },
+  "Settings": {
+    "Core": {
+      "LegSelectionConstraint": "UniqueInPosition",
+      "ExpirationSelectionConstraint": "AbortOnReuse"
+    },
+    "Sim": {
+      "FillModel": "AtMidPrice",
+      "SlippageAmt": "0",
+      "Commission": {
+        "CommissionModel": "FixedFee",
+        "OptionFee": "1.5"
+      },
+      "PositionMonitor": {
+        "TraceCollectionInterval": "Daily"
+      }
+    }
+  }
+}

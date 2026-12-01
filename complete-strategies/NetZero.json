@@ -5,7 +5,7 @@
     "Name": "generate",
     "Start": "2022-01-02T00:00:00",
     "End": "2022-12-31T00:00:00",
-    "Cash": "100000"
+    "Cash": "10000"
   },
   "Symbol": "SPX",
   "Structure": {
@@ -15,8 +15,7 @@
         "Name": "exp1",
         "DTE": "70",
         "Min": "60",
-        "Max": "80",
-        "Roots": null
+        "Max": "80"
       }
     ],
     "Legs": [
@@ -26,14 +25,7 @@
         "OptionType": "Put",
         "ExpirationName": "exp1",
         "StrikeSelector": {
-          "Min": null,
-          "Max": null,
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "60",
-          "Complex": null
+          "Delta": "60"
         },
         "LegGroupId": "0"
       },
@@ -43,14 +35,7 @@
         "OptionType": "Put",
         "ExpirationName": "exp1",
         "StrikeSelector": {
-          "Min": null,
-          "Max": null,
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "40",
-          "Complex": null
+          "Delta": "40"
         },
         "LegGroupId": "0"
       },
@@ -60,14 +45,7 @@
         "OptionType": "Put",
         "ExpirationName": "exp1",
         "StrikeSelector": {
-          "Min": null,
-          "Max": null,
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "pos_delta",
-          "Complex": null
+          "Delta": "pos_delta"
         },
         "LegGroupId": "0"
       }
@@ -75,7 +53,6 @@
   },
   "Entry": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
@@ -85,53 +62,42 @@
       "initial_leg_upper_long_delta": "leg_upper_long_delta"
     },
     "AbortConditions": [
-      "pos_theta ~= 0 and abs(pos_delta / pos_theta) > 0.6"
+      "pos_theta ~= 0 and abs(pos_delta / pos_theta) \u003E 0.6"
     ],
     "ReentryDays": "1",
     "Concurrency": {
       "MaxPositionsInFlight": "4",
       "EntryShiftDays": "3"
-    },
-    "QtyMultiplier": null
+    }
   },
-  "Adjustment": null,
   "Exit": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
     "MaxDaysInTrade": "30",
-    "ProfitTarget": null,
-    "StopLoss": null,
     "Conditions": [
-      "(leg_shorts_delta - initial_leg_shorts_delta)/initial_leg_shorts_delta > 0.3",
-      "(leg_upper_long_delta - initial_leg_upper_long_delta)/initial_leg_upper_long_delta > 0.3",
-      "pos_theta ~= 0 and abs(pos_delta / pos_theta) > 0.6",
-      "abs(pos_delta) > 10"
-    ],
-    "VarDefines": null
+      "(leg_shorts_delta - initial_leg_shorts_delta)/initial_leg_shorts_delta \u003E 0.3",
+      "(leg_upper_long_delta - initial_leg_upper_long_delta)/initial_leg_upper_long_delta \u003E 0.3",
+      "pos_theta ~= 0 and abs(pos_delta / pos_theta) \u003E 0.6",
+      "abs(pos_delta) \u003E 10"
+    ]
   },
-  "ExternalData": null,
   "Settings": {
     "Core": {
       "LegSelectionConstraint": "UniqueInPosition",
-      "ExpirationSelectionConstraint": "AbortOnReuse",
-      "Margin": null
+      "ExpirationSelectionConstraint": "AbortOnReuse"
     },
     "Sim": {
       "FillModel": "AtMidPrice",
       "SlippageAmt": "0",
       "Commission": {
         "CommissionModel": "FixedFee",
-        "OptionFee": "1.5",
-        "DeribitCommissionSettings": null
+        "OptionFee": "1.5"
       },
       "PositionMonitor": {
         "TraceCollectionInterval": "Daily"
       }
-    },
-    "User": null
-  },
-  "MesoSimVersion": null
+    }
+  }
 }

@@ -15,8 +15,7 @@
         "Name": "90dte",
         "DTE": "90",
         "Min": "70",
-        "Max": "110",
-        "Roots": null
+        "Max": "110"
       }
     ],
     "Legs": [
@@ -28,12 +27,7 @@
         "StrikeSelector": {
           "Min": "10",
           "Max": "20",
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "15",
-          "Complex": null
+          "Delta": "15"
         },
         "LegGroupId": "0"
       }
@@ -42,7 +36,6 @@
   "Entry": {
     "Schedule": {
       "AfterMarketOpenMinutes": "5",
-      "BeforeMarketCloseMinutes": null,
       "Every": "day"
     },
     "Conditions": [],
@@ -52,42 +45,33 @@
     "Concurrency": {
       "MaxPositionsInFlight": "4",
       "EntryShiftDays": "1"
-    },
-    "QtyMultiplier": null
+    }
   },
-  "Adjustment": null,
   "Exit": {
     "Schedule": {
       "AfterMarketOpenMinutes": "5",
-      "BeforeMarketCloseMinutes": null,
       "Every": "day"
     },
     "MaxDaysInTrade": "90",
     "ProfitTarget": "leg_short_put_price * 0.6 * abs(leg_short_put_qty) * 100",
     "StopLoss": "leg_short_put_price * 3 * abs(leg_short_put_qty) * 100",
-    "Conditions": [],
-    "VarDefines": null
+    "Conditions": []
   },
-  "ExternalData": null,
   "Settings": {
     "Core": {
       "LegSelectionConstraint": "UniqueInPosition",
-      "ExpirationSelectionConstraint": "AbortOnReuse",
-      "Margin": null
+      "ExpirationSelectionConstraint": "AbortOnReuse"
     },
     "Sim": {
       "FillModel": "AtMidPrice",
       "SlippageAmt": "0",
       "Commission": {
         "CommissionModel": "FixedFee",
-        "OptionFee": "1.5",
-        "DeribitCommissionSettings": null
+        "OptionFee": "1.5"
       },
       "PositionMonitor": {
         "TraceCollectionInterval": "Daily"
       }
-    },
-    "User": null
-  },
-  "MesoSimVersion": null
+    }
+  }
 }

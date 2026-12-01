@@ -1,0 +1,105 @@
+{
+  "StrategyName": "[SPX-0DTE-IronFly]",
+  "Description": "",
+  "Backtest": {
+    "Name": "generate",
+    "Start": "2023-01-02T00:00:00",
+    "End": "2023-12-31T00:00:00",
+    "Cash": "25000"
+  },
+  "Symbol": "SPX",
+  "Structure": {
+    "Name": "Iron Butterfly",
+    "Expirations": [
+      {
+        "Name": "0dte",
+        "DTE": "0",
+        "Min": "0",
+        "Max": "0"
+      }
+    ],
+    "Legs": [
+      {
+        "Name": "short_put",
+        "Qty": "-1",
+        "OptionType": "Put",
+        "ExpirationName": "0dte",
+        "StrikeSelector": {
+          "StrikePrice": "underlying_price"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "short_call",
+        "Qty": "-1",
+        "OptionType": "Call",
+        "ExpirationName": "0dte",
+        "StrikeSelector": {
+          "Min": "leg_short_put_strike",
+          "Max": "leg_short_put_strike",
+          "StrikePrice": "leg_short_put_strike"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "long_put",
+        "Qty": "1",
+        "OptionType": "Put",
+        "ExpirationName": "0dte",
+        "StrikeSelector": {
+          "Min": "leg_short_put_strike - 50",
+          "Max": "leg_short_put_strike - 50",
+          "StrikePrice": "leg_short_put_strike - 50"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "long_call",
+        "Qty": "1",
+        "OptionType": "Call",
+        "ExpirationName": "0dte",
+        "StrikeSelector": {
+          "Min": "leg_short_put_strike \u002B 50",
+          "Max": "leg_short_put_strike \u002B 50",
+          "StrikePrice": "leg_short_put_strike \u002B 50"
+        },
+        "LegGroupId": "0"
+      }
+    ]
+  },
+  "Entry": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "60",
+      "Every": "day"
+    },
+    "Conditions": [],
+    "AbortConditions": [],
+    "ReentryDays": "0"
+  },
+  "Exit": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "60",
+      "Every": "5min"
+    },
+    "ProfitTarget": "(leg_short_put_price \u002B leg_short_call_price - leg_long_put_price - leg_long_call_price) * 100 * 0.25",
+    "StopLoss": "(leg_short_put_price \u002B leg_short_call_price - leg_long_put_price - leg_long_call_price) * 100",
+    "Conditions": []
+  },
+  "Settings": {
+    "Core": {
+      "LegSelectionConstraint": "UniqueInPosition",
+      "ExpirationSelectionConstraint": "AbortOnReuse"
+    },
+    "Sim": {
+      "FillModel": "AtMidPrice",
+      "SlippageAmt": "0",
+      "Commission": {
+        "CommissionModel": "FixedFee",
+        "OptionFee": "1.5"
+      },
+      "PositionMonitor": {
+        "TraceCollectionInterval": "Daily"
+      }
+    }
+  }
+}

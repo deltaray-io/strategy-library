@@ -1,0 +1,103 @@
+{
+  "StrategyName": "[SPX-BoxSpread]",
+  "Description": "",
+  "Backtest": {
+    "Name": "generate",
+    "Start": "2021-01-02T00:00:00",
+    "End": "2021-12-31T00:00:00",
+    "Cash": "100000"
+  },
+  "Symbol": "SPX",
+  "Structure": {
+    "Name": "Box Spread",
+    "Expirations": [
+      {
+        "Name": "exp90",
+        "DTE": "90",
+        "Min": "80",
+        "Max": "100"
+      }
+    ],
+    "Legs": [
+      {
+        "Name": "long_call",
+        "Qty": "1",
+        "OptionType": "Call",
+        "ExpirationName": "exp90",
+        "StrikeSelector": {
+          "StrikePrice": "underlying_price - 250"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "short_call",
+        "Qty": "-1",
+        "OptionType": "Call",
+        "ExpirationName": "exp90",
+        "StrikeSelector": {
+          "Min": "leg_long_call_strike \u002B 500",
+          "Max": "leg_long_call_strike \u002B 500",
+          "StrikePrice": "leg_long_call_strike \u002B 500"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "long_put",
+        "Qty": "1",
+        "OptionType": "Put",
+        "ExpirationName": "exp90",
+        "StrikeSelector": {
+          "Min": "leg_short_call_strike",
+          "Max": "leg_short_call_strike",
+          "StrikePrice": "leg_short_call_strike"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "short_put",
+        "Qty": "-1",
+        "OptionType": "Put",
+        "ExpirationName": "exp90",
+        "StrikeSelector": {
+          "Min": "leg_long_call_strike",
+          "Max": "leg_long_call_strike",
+          "StrikePrice": "leg_long_call_strike"
+        },
+        "LegGroupId": "0"
+      }
+    ]
+  },
+  "Entry": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "30",
+      "Every": "day"
+    },
+    "Conditions": [],
+    "AbortConditions": [],
+    "ReentryDays": "0"
+  },
+  "Exit": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "30",
+      "Every": "day"
+    },
+    "Conditions": []
+  },
+  "Settings": {
+    "Core": {
+      "LegSelectionConstraint": "UniqueInPosition",
+      "ExpirationSelectionConstraint": "AbortOnReuse"
+    },
+    "Sim": {
+      "FillModel": "AtMidPrice",
+      "SlippageAmt": "0",
+      "Commission": {
+        "CommissionModel": "FixedFee",
+        "OptionFee": "1.5"
+      },
+      "PositionMonitor": {
+        "TraceCollectionInterval": "Daily"
+      }
+    }
+  }
+}

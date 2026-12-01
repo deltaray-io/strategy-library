@@ -1,0 +1,74 @@
+{
+  "StrategyName": "[SPX-45DTE-ShortPut]",
+  "Description": "",
+  "Backtest": {
+    "Name": "generate",
+    "Start": "2021-01-02T00:00:00",
+    "End": "2021-12-31T00:00:00",
+    "Cash": "100000"
+  },
+  "Symbol": "SPX",
+  "Structure": {
+    "Name": "Short Put",
+    "Expirations": [
+      {
+        "Name": "exp45",
+        "DTE": "45",
+        "Min": "35",
+        "Max": "55"
+      }
+    ],
+    "Legs": [
+      {
+        "Name": "short_put",
+        "Qty": "-1",
+        "OptionType": "Put",
+        "ExpirationName": "exp45",
+        "StrikeSelector": {
+          "Min": "25",
+          "Max": "35",
+          "Delta": "30"
+        },
+        "LegGroupId": "0"
+      }
+    ]
+  },
+  "Entry": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "30",
+      "Every": "mon"
+    },
+    "Conditions": [],
+    "VarDefines": {},
+    "AbortConditions": [],
+    "ReentryDays": "1"
+  },
+  "Exit": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "30",
+      "Every": "day"
+    },
+    "ProfitTarget": "leg_short_put_price * 100 * 0.5",
+    "StopLoss": "leg_short_put_price * 100 * 2",
+    "Conditions": [
+      "floor(leg_short_put_dte) \u003C= 21"
+    ]
+  },
+  "Settings": {
+    "Core": {
+      "LegSelectionConstraint": "UniqueInPosition",
+      "ExpirationSelectionConstraint": "AbortOnReuse"
+    },
+    "Sim": {
+      "FillModel": "AtMidPrice",
+      "SlippageAmt": "0",
+      "Commission": {
+        "CommissionModel": "FixedFee",
+        "OptionFee": "1.5"
+      },
+      "PositionMonitor": {
+        "TraceCollectionInterval": "Daily"
+      }
+    }
+  }
+}

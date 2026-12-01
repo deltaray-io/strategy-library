@@ -1,0 +1,95 @@
+{
+  "StrategyName": "[SPX-45DTE-PutButterfly]",
+  "Description": "",
+  "Backtest": {
+    "Name": "generate",
+    "Start": "2021-01-02T00:00:00",
+    "End": "2021-12-31T00:00:00",
+    "Cash": "100000"
+  },
+  "Symbol": "SPX",
+  "Structure": {
+    "Name": "Put Butterfly",
+    "Expirations": [
+      {
+        "Name": "exp45",
+        "DTE": "45",
+        "Min": "35",
+        "Max": "55"
+      }
+    ],
+    "Legs": [
+      {
+        "Name": "short_puts",
+        "Qty": "-2",
+        "OptionType": "Put",
+        "ExpirationName": "exp45",
+        "StrikeSelector": {
+          "StrikePrice": "underlying_price"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "upper_put",
+        "Qty": "1",
+        "OptionType": "Put",
+        "ExpirationName": "exp45",
+        "StrikeSelector": {
+          "Min": "leg_short_puts_strike \u002B 50",
+          "Max": "leg_short_puts_strike \u002B 50",
+          "StrikePrice": "leg_short_puts_strike \u002B 50"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "lower_put",
+        "Qty": "1",
+        "OptionType": "Put",
+        "ExpirationName": "exp45",
+        "StrikeSelector": {
+          "Min": "leg_short_puts_strike - 50",
+          "Max": "leg_short_puts_strike - 50",
+          "StrikePrice": "leg_short_puts_strike - 50"
+        },
+        "LegGroupId": "0"
+      }
+    ]
+  },
+  "Entry": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "30",
+      "Every": "mon"
+    },
+    "Conditions": [],
+    "VarDefines": {},
+    "AbortConditions": [],
+    "ReentryDays": "1"
+  },
+  "Exit": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "30",
+      "Every": "day"
+    },
+    "ProfitTarget": "(leg_upper_put_price \u002B leg_lower_put_price - 2 * leg_short_puts_price) * 100 * 0.5",
+    "Conditions": [
+      "floor(leg_short_puts_dte) \u003C= 21"
+    ]
+  },
+  "Settings": {
+    "Core": {
+      "LegSelectionConstraint": "UniqueInPosition",
+      "ExpirationSelectionConstraint": "AbortOnReuse"
+    },
+    "Sim": {
+      "FillModel": "AtMidPrice",
+      "SlippageAmt": "0",
+      "Commission": {
+        "CommissionModel": "FixedFee",
+        "OptionFee": "1.5"
+      },
+      "PositionMonitor": {
+        "TraceCollectionInterval": "Daily"
+      }
+    }
+  }
+}

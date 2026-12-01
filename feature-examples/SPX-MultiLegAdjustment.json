@@ -1,11 +1,11 @@
 {
-  "StrategyName": "[SPX-MultiLegAdjustment]",
+  "StrategyName": "[FEAT-MultiLegAdjustment]",
   "Description": "",
   "Backtest": {
     "Name": "generate",
     "Start": "2021-01-02T00:00:00",
     "End": "2021-12-31T00:00:00",
-    "Cash": "100000"
+    "Cash": "10000"
   },
   "Symbol": "SPX",
   "Structure": {
@@ -15,8 +15,7 @@
         "Name": "exp1",
         "DTE": "160",
         "Min": "140",
-        "Max": "190",
-        "Roots": null
+        "Max": "190"
       }
     ],
     "Legs": [
@@ -26,14 +25,7 @@
         "OptionType": "Call",
         "ExpirationName": "exp1",
         "StrikeSelector": {
-          "Min": null,
-          "Max": null,
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "50",
-          "Complex": null
+          "Delta": "50"
         },
         "LegGroupId": "0"
       },
@@ -43,14 +35,7 @@
         "OptionType": "Put",
         "ExpirationName": "exp1",
         "StrikeSelector": {
-          "Min": null,
-          "Max": null,
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "50",
-          "Complex": null
+          "Delta": "50"
         },
         "LegGroupId": "0"
       }
@@ -58,7 +43,6 @@
   },
   "Entry": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
@@ -67,94 +51,55 @@
       "underlying_price_at_entry": "underlying_price"
     },
     "AbortConditions": [],
-    "ReentryDays": "0",
-    "Concurrency": null,
-    "QtyMultiplier": null
+    "ReentryDays": "0"
   },
   "Adjustment": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
     "ConditionalAdjustments": {
-      "underlying_price > underlying_price_at_entry * 0.99 -- Step 1: adjust short_call leg": {
+      "underlying_price \u003E underlying_price_at_entry * 0.99 -- Step 1: adjust short_call leg": {
         "MoveLegAdjustment": {
           "LegName": "short_call",
           "StrikeSelector": {
-            "Min": null,
-            "Max": null,
-            "BidPrice": null,
-            "AskPrice": null,
-            "MidPrice": null,
-            "StrikePrice": null,
-            "Delta": "50",
-            "Complex": null
-          },
-          "ExpirationName": null,
-          "Expirations": null,
-          "VarDefines": null
-        },
-        "RemoveLegsAdjustment": null,
-        "AddLegsAdjustment": null,
-        "UpdateVarsAdjustment": null
+            "Delta": "50"
+          }
+        }
       },
-      "underlying_price > underlying_price_at_entry * 0.99 -- Step 2: adjust short_put leg": {
+      "underlying_price \u003E underlying_price_at_entry * 0.99 -- Step 2: adjust short_put leg": {
         "MoveLegAdjustment": {
           "LegName": "short_put",
           "StrikeSelector": {
-            "Min": null,
-            "Max": null,
-            "BidPrice": null,
-            "AskPrice": null,
-            "MidPrice": null,
-            "StrikePrice": null,
-            "Delta": "50",
-            "Complex": null
-          },
-          "ExpirationName": null,
-          "Expirations": null,
-          "VarDefines": null
-        },
-        "RemoveLegsAdjustment": null,
-        "AddLegsAdjustment": null,
-        "UpdateVarsAdjustment": null
+            "Delta": "50"
+          }
+        }
       }
-    },
-    "MaxAdjustmentCount": null
+    }
   },
   "Exit": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
     "MaxDaysInTrade": "90",
-    "ProfitTarget": null,
-    "StopLoss": null,
-    "Conditions": [],
-    "VarDefines": null
+    "Conditions": []
   },
-  "ExternalData": null,
   "Settings": {
     "Core": {
       "LegSelectionConstraint": "UniqueInPosition",
-      "ExpirationSelectionConstraint": "AbortOnReuse",
-      "Margin": null
+      "ExpirationSelectionConstraint": "AbortOnReuse"
     },
     "Sim": {
       "FillModel": "AtBidAsk",
       "SlippageAmt": "0",
       "Commission": {
         "CommissionModel": "FixedFee",
-        "OptionFee": "1.5",
-        "DeribitCommissionSettings": null
+        "OptionFee": "1.5"
       },
       "PositionMonitor": {
         "TraceCollectionInterval": "Daily"
       }
-    },
-    "User": null
-  },
-  "MesoSimVersion": null
+    }
+  }
 }

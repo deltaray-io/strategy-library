@@ -1,0 +1,114 @@
+{
+  "StrategyName": "[Double-Diagonal-SPX]",
+  "Description": "A short-term SPX double diagonal: 4-day short strikes against 7-day long strikes at 10 delta.",
+  "Backtest": {
+    "Name": "generate",
+    "Start": "2026-01-02T00:00:00",
+    "End": "2026-11-16T00:00:00",
+    "Cash": "100000"
+  },
+  "Symbol": "SPX",
+  "Structure": {
+    "Name": "Double Diagonal",
+    "Expirations": [
+      {
+        "Name": "front",
+        "DTE": "4"
+      },
+      {
+        "Name": "back",
+        "DTE": "7"
+      }
+    ],
+    "Legs": [
+      {
+        "Name": "short_call_front",
+        "Qty": "-1",
+        "OptionType": "Call",
+        "ExpirationName": "front",
+        "StrikeSelector": {
+          "Min": "5",
+          "Max": "15",
+          "Delta": "10"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "short_put_front",
+        "Qty": "-1",
+        "OptionType": "Put",
+        "ExpirationName": "front",
+        "StrikeSelector": {
+          "Delta": "abs(leg_short_call_front_delta)"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "long_call_back",
+        "Qty": "1",
+        "OptionType": "Call",
+        "ExpirationName": "back",
+        "StrikeSelector": {
+          "Min": "5",
+          "Max": "15",
+          "Delta": "10"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "long_put_back",
+        "Qty": "1",
+        "OptionType": "Put",
+        "ExpirationName": "back",
+        "StrikeSelector": {
+          "Delta": "leg_long_call_back_delta"
+        },
+        "LegGroupId": "0"
+      }
+    ]
+  },
+  "Entry": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "30",
+      "Every": "day"
+    },
+    "Conditions": [],
+    "VarDefines": {
+      "initial_theta": "pos_theta"
+    },
+    "AbortConditions": [],
+    "ReentryDays": "1",
+    "Concurrency": {
+      "MaxPositionsInFlight": "10",
+      "EntryShiftDays": "1"
+    }
+  },
+  "Exit": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "5",
+      "Every": "5min"
+    },
+    "MaxDaysInTrade": "3",
+    "Conditions": [
+      "initial_theta \u003E pos_theta * 4",
+      "abs(pos_delta) \u003E 10"
+    ]
+  },
+  "Settings": {
+    "Core": {
+      "LegSelectionConstraint": "FullyUnique",
+      "ExpirationSelectionConstraint": "AbortOnReuse"
+    },
+    "Sim": {
+      "FillModel": "AtMidPrice",
+      "SlippageAmt": "0",
+      "Commission": {
+        "CommissionModel": "FixedFee",
+        "OptionFee": "1.5"
+      },
+      "PositionMonitor": {
+        "TraceCollectionInterval": "Daily"
+      }
+    }
+  }
+}

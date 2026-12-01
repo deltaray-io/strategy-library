@@ -1,0 +1,85 @@
+{
+  "StrategyName": "[RUT-45DTE-BullPutSpread]",
+  "Description": "",
+  "Backtest": {
+    "Name": "generate",
+    "Start": "2021-01-02T00:00:00",
+    "End": "2021-12-31T00:00:00",
+    "Cash": "100000"
+  },
+  "Symbol": "RUT",
+  "Structure": {
+    "Name": "Bull Put Spread",
+    "Expirations": [
+      {
+        "Name": "exp45",
+        "DTE": "45",
+        "Min": "35",
+        "Max": "55"
+      }
+    ],
+    "Legs": [
+      {
+        "Name": "short_put",
+        "Qty": "-1",
+        "OptionType": "Put",
+        "ExpirationName": "exp45",
+        "StrikeSelector": {
+          "Min": "25",
+          "Max": "35",
+          "Delta": "30"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "long_put",
+        "Qty": "1",
+        "OptionType": "Put",
+        "ExpirationName": "exp45",
+        "StrikeSelector": {
+          "Min": "11",
+          "Max": "21",
+          "Delta": "16"
+        },
+        "LegGroupId": "0"
+      }
+    ]
+  },
+  "Entry": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "30",
+      "Every": "mon"
+    },
+    "Conditions": [],
+    "VarDefines": {},
+    "AbortConditions": [],
+    "ReentryDays": "1"
+  },
+  "Exit": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "30",
+      "Every": "day"
+    },
+    "ProfitTarget": "(leg_short_put_price - leg_long_put_price) * 100 * 0.5",
+    "Conditions": [
+      "floor(leg_short_put_dte) \u003C= 21"
+    ]
+  },
+  "Settings": {
+    "Core": {
+      "LegSelectionConstraint": "UniqueInPosition",
+      "ExpirationSelectionConstraint": "AbortOnReuse"
+    },
+    "Sim": {
+      "FillModel": "AtMidPrice",
+      "SlippageAmt": "0",
+      "Commission": {
+        "CommissionModel": "FixedFee",
+        "OptionFee": "1.5"
+      },
+      "PositionMonitor": {
+        "TraceCollectionInterval": "Daily"
+      }
+    }
+  }
+}
