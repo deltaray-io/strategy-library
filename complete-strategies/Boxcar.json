@@ -1,0 +1,104 @@
+{
+  "StrategyName": "[Boxcar]",
+  "Description": "See: https://blog.deltaray.io/boxcar-trade",
+  "Backtest": {
+    "Name": "generate",
+    "Start": "2020-01-02T00:00:00",
+    "End": "2020-12-31T00:00:00",
+    "Cash": "25000"
+  },
+  "Symbol": "SPX",
+  "Structure": {
+    "Name": "Boxcar",
+    "Expirations": [
+      {
+        "Name": "8dte",
+        "DTE": "8"
+      }
+    ],
+    "Legs": [
+      {
+        "Name": "pcs_short",
+        "Qty": "-10",
+        "OptionType": "Put",
+        "ExpirationName": "8dte",
+        "StrikeSelector": {
+          "Delta": "10"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "pcs_long",
+        "Qty": "10",
+        "OptionType": "Put",
+        "ExpirationName": "8dte",
+        "StrikeSelector": {
+          "Min": "leg_pcs_short_strike - 25",
+          "Max": "leg_pcs_short_strike - 25",
+          "StrikePrice": "leg_pcs_short_strike - 25"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "pds_long",
+        "Qty": "1",
+        "OptionType": "Put",
+        "ExpirationName": "8dte",
+        "StrikeSelector": {
+          "StrikePrice": "5 * floor(underlying_price / 5) - 5"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "pds_short",
+        "Qty": "-1",
+        "OptionType": "Put",
+        "ExpirationName": "8dte",
+        "StrikeSelector": {
+          "Delta": "10 - pos_delta"
+        },
+        "LegGroupId": "0"
+      }
+    ]
+  },
+  "Entry": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "180",
+      "Every": "thu,fri"
+    },
+    "Conditions": [],
+    "VarDefines": {},
+    "AbortConditions": [
+      "leg_pds_short_strike \u003E= leg_pds_long_strike -- the hedge would be a credit spread",
+      "pos_delta - leg_pds_short_delta \u003E= 10 -- the other legs already reach \u002B10 delta"
+    ],
+    "ReentryDays": "0"
+  },
+  "Exit": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "180",
+      "Every": "day"
+    },
+    "MaxDaysInTrade": "7",
+    "ProfitTarget": "25000 * 0.03",
+    "StopLoss": "25000 * 0.05",
+    "Conditions": []
+  },
+  "Settings": {
+    "Core": {
+      "LegSelectionConstraint": "UniqueInPosition",
+      "ExpirationSelectionConstraint": "AbortOnReuse"
+    },
+    "Sim": {
+      "FillModel": "AtMidPrice",
+      "SlippageAmt": "0",
+      "Commission": {
+        "CommissionModel": "FixedFee",
+        "OptionFee": "1.5"
+      },
+      "PositionMonitor": {
+        "TraceCollectionInterval": "Daily"
+      }
+    }
+  }
+}

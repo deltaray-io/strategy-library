@@ -1,11 +1,11 @@
 {
-  "StrategyName": "[SPX-TrailingStop]",
+  "StrategyName": "[FEAT-TrailingStop]",
   "Description": "",
   "Backtest": {
     "Name": "generate",
     "Start": "2021-01-02T00:00:00",
     "End": "2021-12-31T00:00:00",
-    "Cash": "100000"
+    "Cash": "10000"
   },
   "Symbol": "SPX",
   "Structure": {
@@ -15,8 +15,7 @@
         "Name": "exp1",
         "DTE": "45",
         "Min": "35",
-        "Max": "55",
-        "Roots": null
+        "Max": "55"
       }
     ],
     "Legs": [
@@ -28,12 +27,7 @@
         "StrikeSelector": {
           "Min": "5",
           "Max": "15",
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "10",
-          "Complex": null
+          "Delta": "10"
         },
         "LegGroupId": "0"
       }
@@ -41,7 +35,6 @@
   },
   "Entry": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
@@ -50,64 +43,48 @@
       "pnl_high_watermark": "0"
     },
     "AbortConditions": [],
-    "ReentryDays": "0",
-    "Concurrency": null,
-    "QtyMultiplier": null
+    "ReentryDays": "0"
   },
   "Adjustment": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
     "ConditionalAdjustments": {
-      "pos_pnl > pnl_high_watermark  -- record new high watermark": {
-        "MoveLegAdjustment": null,
-        "RemoveLegsAdjustment": null,
-        "AddLegsAdjustment": null,
+      "pos_pnl \u003E pnl_high_watermark  -- record new high watermark": {
         "UpdateVarsAdjustment": {
           "VarDefines": {
             "pnl_high_watermark": "pos_pnl"
           }
         }
       }
-    },
-    "MaxAdjustmentCount": null
+    }
   },
   "Exit": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
     "MaxDaysInTrade": "30",
-    "ProfitTarget": null,
-    "StopLoss": null,
     "Conditions": [
-      "pos_pnl < (pnl_high_watermark * 0.75) -- Exit if pnl drops 25pct from high water mark"
-    ],
-    "VarDefines": null
+      "pos_pnl \u003C (pnl_high_watermark * 0.75) -- Exit if pnl drops 25pct from high water mark"
+    ]
   },
-  "ExternalData": null,
   "Settings": {
     "Core": {
       "LegSelectionConstraint": "UniqueInPosition",
-      "ExpirationSelectionConstraint": "AbortOnReuse",
-      "Margin": null
+      "ExpirationSelectionConstraint": "AbortOnReuse"
     },
     "Sim": {
       "FillModel": "AtMidPrice",
       "SlippageAmt": "0",
       "Commission": {
         "CommissionModel": "FixedFee",
-        "OptionFee": "1.5",
-        "DeribitCommissionSettings": null
+        "OptionFee": "1.5"
       },
       "PositionMonitor": {
         "TraceCollectionInterval": "Daily"
       }
-    },
-    "User": null
-  },
-  "MesoSimVersion": null
+    }
+  }
 }

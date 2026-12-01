@@ -5,7 +5,7 @@
     "Name": "generate",
     "Start": "2024-01-02T00:00:00",
     "End": "2024-12-31T00:00:00",
-    "Cash": "100000"
+    "Cash": "10000"
   },
   "Symbol": "SPX",
   "Structure": {
@@ -15,8 +15,7 @@
         "Name": "exp",
         "DTE": "30",
         "Min": "25",
-        "Max": "35",
-        "Roots": null
+        "Max": "35"
       }
     ],
     "Legs": [
@@ -26,16 +25,9 @@
         "OptionType": "Put",
         "ExpirationName": "exp",
         "StrikeSelector": {
-          "Min": null,
-          "Max": null,
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": null,
           "Complex": {
             "Statement": "leg_long_put_strike",
-            "Target": "underlying_price + 100",
+            "Target": "underlying_price \u002B 100",
             "Constraints": [
               "leg_long_put_strike % 25 == 0"
             ]
@@ -49,13 +41,6 @@
         "OptionType": "Put",
         "ExpirationName": "exp",
         "StrikeSelector": {
-          "Min": null,
-          "Max": null,
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": null,
           "Complex": {
             "Statement": "leg_short_put_strike",
             "Target": "underlying_price - 100",
@@ -71,49 +56,35 @@
   "Entry": {
     "Schedule": {
       "AfterMarketOpenMinutes": "30",
-      "BeforeMarketCloseMinutes": null,
       "Every": "day"
     },
     "Conditions": [],
-    "VarDefines": null,
     "AbortConditions": [],
-    "ReentryDays": "0",
-    "Concurrency": null,
-    "QtyMultiplier": null
+    "ReentryDays": "0"
   },
-  "Adjustment": null,
   "Exit": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
     "MaxDaysInTrade": "30",
-    "ProfitTarget": null,
-    "StopLoss": null,
-    "Conditions": [],
-    "VarDefines": null
+    "Conditions": []
   },
-  "ExternalData": null,
   "Settings": {
     "Core": {
       "LegSelectionConstraint": "UniqueInPosition",
-      "ExpirationSelectionConstraint": "AbortOnReuse",
-      "Margin": null
+      "ExpirationSelectionConstraint": "AbortOnReuse"
     },
     "Sim": {
       "FillModel": "AtMidPrice",
       "SlippageAmt": "0",
       "Commission": {
         "CommissionModel": "FixedFee",
-        "OptionFee": "1.5",
-        "DeribitCommissionSettings": null
+        "OptionFee": "1.5"
       },
       "PositionMonitor": {
         "TraceCollectionInterval": "Daily"
       }
-    },
-    "User": null
-  },
-  "MesoSimVersion": null
+    }
+  }
 }

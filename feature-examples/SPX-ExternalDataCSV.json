@@ -1,11 +1,11 @@
 {
-  "StrategyName": "[SPX-ExternalData-Csv]",
+  "StrategyName": "[FEAT-ExternalData-Csv]",
   "Description": "",
   "Backtest": {
     "Name": "generate",
     "Start": "2022-01-03T00:00:00",
     "End": "2022-01-12T00:00:00",
-    "Cash": "100000"
+    "Cash": "10000"
   },
   "Symbol": "SPX",
   "Structure": {
@@ -15,8 +15,7 @@
         "Name": "exp1",
         "DTE": "45",
         "Min": "35",
-        "Max": "55",
-        "Roots": null
+        "Max": "55"
       }
     ],
     "Legs": [
@@ -28,12 +27,7 @@
         "StrikeSelector": {
           "Min": "3",
           "Max": "6",
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "5",
-          "Complex": null
+          "Delta": "5"
         },
         "LegGroupId": "0"
       }
@@ -41,7 +35,6 @@
   },
   "Entry": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
@@ -50,24 +43,17 @@
     ],
     "VarDefines": {},
     "AbortConditions": [],
-    "ReentryDays": "0",
-    "Concurrency": null,
-    "QtyMultiplier": null
+    "ReentryDays": "0"
   },
-  "Adjustment": null,
   "Exit": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
     "MaxDaysInTrade": "30",
-    "ProfitTarget": null,
-    "StopLoss": null,
     "Conditions": [
-      "my_asset_price > 14 -- Variable from the ExternalData CSV"
-    ],
-    "VarDefines": null
+      "my_asset_price \u003E 14 -- Variable from the ExternalData CSV"
+    ]
   },
   "ExternalData": {
     "CsvUrl": "https://gist.githubusercontent.com/tibkiss/54f9c01c6d569d6e78a1a9b23e59de68/raw/fcda115c21c9d0abaf9aea9c8513cb0bb307a2a5/mesosim-SPX-ExternalData-Template.csv"
@@ -75,22 +61,18 @@
   "Settings": {
     "Core": {
       "LegSelectionConstraint": "UniqueInPosition",
-      "ExpirationSelectionConstraint": "AbortOnReuse",
-      "Margin": null
+      "ExpirationSelectionConstraint": "AbortOnReuse"
     },
     "Sim": {
       "FillModel": "AtBidAsk",
       "SlippageAmt": "0.03",
       "Commission": {
         "CommissionModel": "FixedFee",
-        "OptionFee": "1.5",
-        "DeribitCommissionSettings": null
+        "OptionFee": "1.5"
       },
       "PositionMonitor": {
         "TraceCollectionInterval": "Daily"
       }
-    },
-    "User": null
-  },
-  "MesoSimVersion": null
+    }
+  }
 }

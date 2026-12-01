@@ -1,0 +1,84 @@
+{
+  "StrategyName": "[QuantPedia-Seasonality]",
+  "Description": "See: https://blog.deltaray.io/quantpedia-composite-seasonality-vrp",
+  "Backtest": {
+    "Name": "generate",
+    "Start": "2012-01-04T00:00:00",
+    "End": "2023-12-29T00:00:00",
+    "Cash": "25000"
+  },
+  "Symbol": "SPX",
+  "Structure": {
+    "Name": "Short Put",
+    "Expirations": [
+      {
+        "Name": "exp1",
+        "DTE": "(option_expiration_week_start == 1 or end_of_month == 1) and 5 or 1",
+        "Min": "1",
+        "Max": "5"
+      }
+    ],
+    "Legs": [
+      {
+        "Name": "short_put",
+        "Qty": "-1",
+        "OptionType": "Put",
+        "ExpirationName": "exp1",
+        "StrikeSelector": {
+          "Delta": "10"
+        },
+        "LegGroupId": "0"
+      }
+    ]
+  },
+  "Entry": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "5",
+      "Every": "day"
+    },
+    "Conditions": [
+      "fomc_today == 1",
+      "end_of_month == 1",
+      "option_expiration_week_start == 1",
+      "payday == 1"
+    ],
+    "VarDefines": {
+      "entry_fomc_today": "fomc_today",
+      "entry_end_of_month": "end_of_month",
+      "entry_option_expiration_week_start": "option_expiration_week_start",
+      "entry_payday": "payday"
+    },
+    "AbortConditions": [],
+    "ReentryDays": "1"
+  },
+  "Exit": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "5",
+      "Every": "day"
+    },
+    "MaxDaysInTrade": "expiration_exp1_dte",
+    "Conditions": [
+      "underlying_price \u003C leg_short_put_strike"
+    ]
+  },
+  "ExternalData": {
+    "CsvUrl": "https://gist.githubusercontent.com/ltagai/8b59a129a5438bc325cd72c2b32edc64/raw/d7ee0383033eb00aee98bb7fa5d341542f032747/qcsi-events.csv"
+  },
+  "Settings": {
+    "Core": {
+      "LegSelectionConstraint": "UniqueInPosition",
+      "ExpirationSelectionConstraint": "AbortOnReuse"
+    },
+    "Sim": {
+      "FillModel": "AtBidAsk",
+      "SlippageAmt": "0",
+      "Commission": {
+        "CommissionModel": "FixedFee",
+        "OptionFee": "1.5"
+      },
+      "PositionMonitor": {
+        "TraceCollectionInterval": "Daily"
+      }
+    }
+  }
+}

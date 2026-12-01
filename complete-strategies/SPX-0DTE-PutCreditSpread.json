@@ -1,0 +1,82 @@
+{
+  "StrategyName": "[SPX-0DTE-PutCreditSpread]",
+  "Description": "",
+  "Backtest": {
+    "Name": "generate",
+    "Start": "2023-01-02T00:00:00",
+    "End": "2023-12-31T00:00:00",
+    "Cash": "25000"
+  },
+  "Symbol": "SPX",
+  "Structure": {
+    "Name": "Put Credit Spread",
+    "Expirations": [
+      {
+        "Name": "0dte",
+        "DTE": "0",
+        "Min": "0",
+        "Max": "0"
+      }
+    ],
+    "Legs": [
+      {
+        "Name": "short_put",
+        "Qty": "-1",
+        "OptionType": "Put",
+        "ExpirationName": "0dte",
+        "StrikeSelector": {
+          "Min": "4",
+          "Max": "6",
+          "Delta": "5"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "long_put",
+        "Qty": "1",
+        "OptionType": "Put",
+        "ExpirationName": "0dte",
+        "StrikeSelector": {
+          "Min": "leg_short_put_strike - 25",
+          "Max": "leg_short_put_strike - 25",
+          "StrikePrice": "leg_short_put_strike - 25"
+        },
+        "LegGroupId": "0"
+      }
+    ]
+  },
+  "Entry": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "30",
+      "Every": "day"
+    },
+    "Conditions": [],
+    "AbortConditions": [],
+    "ReentryDays": "0"
+  },
+  "Exit": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "30",
+      "Every": "5min"
+    },
+    "StopLoss": "leg_short_put_price * 100 * 3",
+    "Conditions": []
+  },
+  "Settings": {
+    "Core": {
+      "LegSelectionConstraint": "UniqueInPosition",
+      "ExpirationSelectionConstraint": "AbortOnReuse"
+    },
+    "Sim": {
+      "FillModel": "AtMidPrice",
+      "SlippageAmt": "0",
+      "Commission": {
+        "CommissionModel": "FixedFee",
+        "OptionFee": "1.5"
+      },
+      "PositionMonitor": {
+        "TraceCollectionInterval": "Daily"
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "StrategyName": "[GLD-PutWrite]",
+  "Description": "",
+  "Backtest": {
+    "Name": "generate",
+    "Start": "2021-01-02T00:00:00",
+    "End": "2021-12-31T00:00:00",
+    "Cash": "100000"
+  },
+  "Symbol": "GLD",
+  "Structure": {
+    "Name": "Short Put",
+    "Expirations": [
+      {
+        "Name": "exp1",
+        "DTE": "30"
+      }
+    ],
+    "Legs": [
+      {
+        "Name": "short_put",
+        "Qty": "-1",
+        "OptionType": "Put",
+        "ExpirationName": "exp1",
+        "StrikeSelector": {
+          "Delta": "25"
+        },
+        "LegGroupId": "0"
+      }
+    ]
+  },
+  "Entry": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "30",
+      "Every": "day"
+    },
+    "Conditions": [],
+    "VarDefines": {},
+    "AbortConditions": [],
+    "ReentryDays": "0",
+    "Concurrency": {
+      "MaxPositionsInFlight": "10",
+      "EntryShiftDays": "1"
+    }
+  },
+  "Exit": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "30",
+      "Every": "day"
+    },
+    "MaxDaysInTrade": "30",
+    "Conditions": [
+      "leg_short_put_dte \u003C 5 and underlying_price \u003C leg_short_put_strike * 0.98 and random() \u003C 0.05 -- exit with 5% probability when option becomes ITM"
+    ]
+  },
+  "Settings": {
+    "Core": {
+      "LegSelectionConstraint": "UniqueInPosition",
+      "ExpirationSelectionConstraint": "AbortOnReuse"
+    },
+    "Sim": {
+      "FillModel": "AtMidPrice",
+      "SlippageAmt": "0",
+      "Commission": {
+        "CommissionModel": "FixedFee",
+        "OptionFee": "1.5"
+      },
+      "PositionMonitor": {
+        "TraceCollectionInterval": "Daily"
+      }
+    }
+  }
+}

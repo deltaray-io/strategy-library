@@ -1,0 +1,134 @@
+{
+  "StrategyName": "[SPX-0DTE-MEIC]",
+  "Description": "",
+  "Backtest": {
+    "Name": "generate",
+    "Start": "2023-01-02T00:00:00",
+    "End": "2023-12-31T00:00:00",
+    "Cash": "50000"
+  },
+  "Symbol": "SPX",
+  "Structure": {
+    "Name": "Iron Condor",
+    "Expirations": [
+      {
+        "Name": "0dte",
+        "DTE": "0",
+        "Min": "0",
+        "Max": "0"
+      }
+    ],
+    "Legs": [
+      {
+        "Name": "short_put",
+        "Qty": "-1",
+        "OptionType": "Put",
+        "ExpirationName": "0dte",
+        "StrikeSelector": {
+          "MidPrice": "1.4"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "long_put",
+        "Qty": "1",
+        "OptionType": "Put",
+        "ExpirationName": "0dte",
+        "StrikeSelector": {
+          "Min": "leg_short_put_strike - 25",
+          "Max": "leg_short_put_strike - 25",
+          "StrikePrice": "leg_short_put_strike - 25"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "short_call",
+        "Qty": "-1",
+        "OptionType": "Call",
+        "ExpirationName": "0dte",
+        "StrikeSelector": {
+          "MidPrice": "1.4"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "long_call",
+        "Qty": "1",
+        "OptionType": "Call",
+        "ExpirationName": "0dte",
+        "StrikeSelector": {
+          "Min": "leg_short_call_strike \u002B 25",
+          "Max": "leg_short_call_strike \u002B 25",
+          "StrikePrice": "leg_short_call_strike \u002B 25"
+        },
+        "LegGroupId": "0"
+      }
+    ]
+  },
+  "Entry": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "210",
+      "BeforeMarketCloseMinutes": "60",
+      "Every": "30min"
+    },
+    "Conditions": [],
+    "VarDefines": {
+      "put_credit": "leg_short_put_price - leg_long_put_price",
+      "call_credit": "leg_short_call_price - leg_long_call_price"
+    },
+    "AbortConditions": [],
+    "ReentryDays": "0",
+    "Concurrency": {
+      "MaxPositionsInFlight": "5",
+      "EntryShiftDays": "0"
+    }
+  },
+  "Adjustment": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "210",
+      "Every": "5min"
+    },
+    "ConditionalAdjustments": {
+      "leg_short_put_price - leg_long_put_price \u003E= 2 * put_credit -- stop the put side": {
+        "RemoveLegsAdjustment": {
+          "LegNames": [
+            "short_put",
+            "long_put"
+          ]
+        }
+      },
+      "leg_short_call_price - leg_long_call_price \u003E= 2 * call_credit -- stop the call side": {
+        "RemoveLegsAdjustment": {
+          "LegNames": [
+            "short_call",
+            "long_call"
+          ]
+        }
+      }
+    }
+  },
+  "Exit": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "210",
+      "Every": "5min"
+    },
+    "Conditions": []
+  },
+  "Settings": {
+    "Core": {
+      "LegSelectionConstraint": "UniqueInPosition",
+      "ExpirationSelectionConstraint": "AbortOnReuse"
+    },
+    "Sim": {
+      "FillModel": "AtMidPrice",
+      "SlippageAmt": "0",
+      "Commission": {
+        "CommissionModel": "FixedFee",
+        "OptionFee": "1.5"
+      },
+      "PositionMonitor": {
+        "TraceCollectionInterval": "Daily"
+      }
+    }
+  }
+}

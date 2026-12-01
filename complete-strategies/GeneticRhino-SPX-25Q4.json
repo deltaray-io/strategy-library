@@ -1,5 +1,5 @@
 {
-  "StrategyName": "GeneticRhino-SPX-25Q4",
+  "StrategyName": "[GeneticRhino-SPX-25Q4]",
   "Description": "See https://blog.deltaray.io/rhino-options-strategy for details",
   "Backtest": {
     "Name": "rhino_5aa7e8308b5303b2",
@@ -13,17 +13,12 @@
     "Expirations": [
       {
         "Name": "exp1",
-        "DTE": "99",
-        "Min": null,
-        "Max": null,
-        "Roots": null
+        "DTE": "99"
       },
       {
         "Name": "exp2",
         "DTE": "110",
-        "Min": "110",
-        "Max": null,
-        "Roots": null
+        "Min": "110"
       }
     ],
     "Legs": [
@@ -33,14 +28,7 @@
         "OptionType": "Put",
         "ExpirationName": "exp1",
         "StrikeSelector": {
-          "Min": null,
-          "Max": null,
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "22",
-          "Complex": null
+          "Delta": "22"
         },
         "LegGroupId": "0"
       },
@@ -50,14 +38,8 @@
         "OptionType": "Put",
         "ExpirationName": "exp1",
         "StrikeSelector": {
-          "Min": null,
           "Max": "leg_short_put_delta / abs(leg_short_put_qty)",
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "6",
-          "Complex": null
+          "Delta": "6"
         },
         "LegGroupId": "0"
       },
@@ -69,12 +51,7 @@
         "StrikeSelector": {
           "Min": "leg_short_put_delta / abs(leg_short_put_qty)",
           "Max": "50",
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "46",
-          "Complex": null
+          "Delta": "46"
         },
         "LegGroupId": "0"
       },
@@ -84,14 +61,8 @@
         "OptionType": "Call",
         "ExpirationName": "exp1",
         "StrikeSelector": {
-          "Min": null,
           "Max": "50",
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "24",
-          "Complex": null
+          "Delta": "24"
         },
         "LegGroupId": "1"
       },
@@ -101,14 +72,7 @@
         "OptionType": "Call",
         "ExpirationName": "exp2",
         "StrikeSelector": {
-          "Min": null,
-          "Max": null,
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "abs(pos_delta)",
-          "Complex": null
+          "Delta": "abs(pos_delta)"
         },
         "LegGroupId": "1"
       }
@@ -117,7 +81,6 @@
   "Entry": {
     "Schedule": {
       "AfterMarketOpenMinutes": "30",
-      "BeforeMarketCloseMinutes": null,
       "Every": "day"
     },
     "Conditions": [],
@@ -127,97 +90,61 @@
     "Concurrency": {
       "MaxPositionsInFlight": "12",
       "EntryShiftDays": "6"
-    },
-    "QtyMultiplier": null
+    }
   },
   "Adjustment": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "60",
       "Every": "day"
     },
     "ConditionalAdjustments": {
-      "pos_delta > 5": {
+      "pos_delta \u003E 5": {
         "MoveLegAdjustment": {
           "LegName": "upper_long_put",
           "StrikeSelector": {
-            "Min": null,
             "Max": "50",
-            "BidPrice": null,
-            "AskPrice": null,
-            "MidPrice": null,
-            "StrikePrice": null,
-            "Delta": "abs(pos_delta - leg_upper_long_put_delta) / abs(leg_upper_long_put_qty)",
-            "Complex": null
-          },
-          "ExpirationName": null,
-          "Expirations": null,
-          "VarDefines": null
-        },
-        "RemoveLegsAdjustment": null,
-        "AddLegsAdjustment": null,
-        "UpdateVarsAdjustment": null
+            "Delta": "abs(pos_delta - leg_upper_long_put_delta) / abs(leg_upper_long_put_qty)"
+          }
+        }
       },
-      "pos_delta < -5": {
+      "pos_delta \u003C -5": {
         "MoveLegAdjustment": {
           "LegName": "short_call",
           "StrikeSelector": {
-            "Min": null,
             "Max": "50",
-            "BidPrice": null,
-            "AskPrice": null,
-            "MidPrice": null,
-            "StrikePrice": null,
-            "Delta": "abs(pos_delta - leg_short_call_delta) / abs(leg_short_call_qty)",
-            "Complex": null
-          },
-          "ExpirationName": null,
-          "Expirations": null,
-          "VarDefines": null
-        },
-        "RemoveLegsAdjustment": null,
-        "AddLegsAdjustment": null,
-        "UpdateVarsAdjustment": null
+            "Delta": "abs(pos_delta - leg_short_call_delta) / abs(leg_short_call_qty)"
+          }
+        }
       }
-    },
-    "MaxAdjustmentCount": null
+    }
   },
   "Exit": {
     "Schedule": {
-      "AfterMarketOpenMinutes": null,
       "BeforeMarketCloseMinutes": "30",
       "Every": "day"
     },
     "MaxDaysInTrade": "53",
-    "ProfitTarget": null,
-    "StopLoss": null,
     "Conditions": [
-      "underlying_price < leg_short_put_strike",
-      "underlying_price > leg_long_call_strike",
-      "abs(pos_delta) > 16"
-    ],
-    "VarDefines": null
+      "underlying_price \u003C leg_short_put_strike",
+      "underlying_price \u003E leg_long_call_strike",
+      "abs(pos_delta) \u003E 16"
+    ]
   },
-  "ExternalData": null,
   "Settings": {
     "Core": {
       "LegSelectionConstraint": "UniqueInPosition",
-      "ExpirationSelectionConstraint": "AbortOnReuse",
-      "Margin": null
+      "ExpirationSelectionConstraint": "AbortOnReuse"
     },
     "Sim": {
       "FillModel": "AtMidPrice",
       "SlippageAmt": "0",
       "Commission": {
         "CommissionModel": "FixedFee",
-        "OptionFee": "1.7",
-        "DeribitCommissionSettings": null
+        "OptionFee": "1.7"
       },
       "PositionMonitor": {
         "TraceCollectionInterval": "Off"
       }
-    },
-    "User": null
-  },
-  "MesoSimVersion": null
+    }
+  }
 }

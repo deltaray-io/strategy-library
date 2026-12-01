@@ -1,0 +1,83 @@
+{
+  "StrategyName": "[FEAT-DeltaHedging]",
+  "Description": "",
+  "Backtest": {
+    "Name": "generate",
+    "Start": "2022-01-03T00:00:00",
+    "End": "2023-12-29T00:00:00",
+    "Cash": "100000"
+  },
+  "Symbol": "SPX",
+  "Structure": {
+    "Name": "Short Strangle",
+    "Expirations": [
+      {
+        "Name": "exp1",
+        "DTE": "160",
+        "Min": "140",
+        "Max": "190"
+      }
+    ],
+    "Legs": [
+      {
+        "Name": "short_call",
+        "Qty": "-1",
+        "OptionType": "Call",
+        "ExpirationName": "exp1",
+        "StrikeSelector": {
+          "Min": "5",
+          "Max": "15",
+          "Delta": "10"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "short_put",
+        "Qty": "-1",
+        "OptionType": "Put",
+        "ExpirationName": "exp1",
+        "StrikeSelector": {
+          "Min": "5",
+          "Max": "15",
+          "Delta": "-1 * leg_short_call_delta"
+        },
+        "LegGroupId": "0"
+      }
+    ]
+  },
+  "Entry": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "30",
+      "Every": "day"
+    },
+    "Conditions": [],
+    "VarDefines": {},
+    "AbortConditions": [],
+    "ReentryDays": "0"
+  },
+  "Exit": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "30",
+      "Every": "day"
+    },
+    "MaxDaysInTrade": "90",
+    "Conditions": []
+  },
+  "Settings": {
+    "Core": {
+      "LegSelectionConstraint": "UniqueInPosition",
+      "ExpirationSelectionConstraint": "AbortOnReuse"
+    },
+    "Sim": {
+      "FillModel": "AtMidPrice",
+      "SlippageAmt": "0",
+      "Commission": {
+        "CommissionModel": "FixedFee",
+        "OptionFee": "1.5"
+      },
+      "PositionMonitor": {
+        "TraceCollectionInterval": "Daily"
+      }
+    }
+  }
+}

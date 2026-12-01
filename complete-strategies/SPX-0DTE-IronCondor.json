@@ -5,7 +5,7 @@
     "Name": "generate",
     "Start": "2021-01-02T00:00:00",
     "End": "2021-01-31T00:00:00",
-    "Cash": "100000"
+    "Cash": "10000"
   },
   "Symbol": "SPX",
   "Structure": {
@@ -15,8 +15,7 @@
         "Name": "0dte",
         "DTE": "0",
         "Min": "0",
-        "Max": "0",
-        "Roots": null
+        "Max": "0"
       }
     ],
     "Legs": [
@@ -28,12 +27,7 @@
         "StrikeSelector": {
           "Min": "4",
           "Max": "6",
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "5",
-          "Complex": null
+          "Delta": "5"
         },
         "LegGroupId": "0"
       },
@@ -43,14 +37,7 @@
         "OptionType": "Put",
         "ExpirationName": "0dte",
         "StrikeSelector": {
-          "Min": null,
-          "Max": null,
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": "leg_short_put_strike - 25",
-          "Delta": null,
-          "Complex": null
+          "StrikePrice": "leg_short_put_strike - 25"
         },
         "LegGroupId": "0"
       },
@@ -62,12 +49,7 @@
         "StrikeSelector": {
           "Min": "4",
           "Max": "6",
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": null,
-          "Delta": "5",
-          "Complex": null
+          "Delta": "5"
         },
         "LegGroupId": "0"
       },
@@ -77,14 +59,7 @@
         "OptionType": "Call",
         "ExpirationName": "0dte",
         "StrikeSelector": {
-          "Min": null,
-          "Max": null,
-          "BidPrice": null,
-          "AskPrice": null,
-          "MidPrice": null,
-          "StrikePrice": "leg_short_call_strike + 25",
-          "Delta": null,
-          "Complex": null
+          "StrikePrice": "leg_short_call_strike \u002B 25"
         },
         "LegGroupId": "0"
       }
@@ -93,49 +68,35 @@
   "Entry": {
     "Schedule": {
       "AfterMarketOpenMinutes": "30",
-      "BeforeMarketCloseMinutes": null,
       "Every": "mon,wed,fri"
     },
     "Conditions": [],
-    "VarDefines": null,
     "AbortConditions": [],
-    "ReentryDays": "1",
-    "Concurrency": null,
-    "QtyMultiplier": null
+    "ReentryDays": "1"
   },
-  "Adjustment": null,
   "Exit": {
     "Schedule": {
       "AfterMarketOpenMinutes": "30",
-      "BeforeMarketCloseMinutes": null,
       "Every": "5min"
     },
-    "MaxDaysInTrade": null,
-    "ProfitTarget": null,
     "StopLoss": "leg_short_put_price * 100 * 3",
-    "Conditions": [],
-    "VarDefines": null
+    "Conditions": []
   },
-  "ExternalData": null,
   "Settings": {
     "Core": {
       "LegSelectionConstraint": "UniqueInPosition",
-      "ExpirationSelectionConstraint": "AbortOnReuse",
-      "Margin": null
+      "ExpirationSelectionConstraint": "AbortOnReuse"
     },
     "Sim": {
       "FillModel": "AtMidPrice",
       "SlippageAmt": "0",
       "Commission": {
         "CommissionModel": "FixedFee",
-        "OptionFee": "1.5",
-        "DeribitCommissionSettings": null
+        "OptionFee": "1.5"
       },
       "PositionMonitor": {
         "TraceCollectionInterval": "Daily"
       }
-    },
-    "User": null
-  },
-  "MesoSimVersion": null
+    }
+  }
 }

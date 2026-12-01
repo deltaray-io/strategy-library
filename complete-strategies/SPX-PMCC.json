@@ -1,0 +1,116 @@
+{
+  "StrategyName": "[SPX-PMCC]",
+  "Description": "",
+  "Backtest": {
+    "Name": "generate",
+    "Start": "2021-01-02T00:00:00",
+    "End": "2021-12-31T00:00:00",
+    "Cash": "100000"
+  },
+  "Symbol": "SPX",
+  "Structure": {
+    "Name": "Poor Man\u0027s Covered Call",
+    "Expirations": [
+      {
+        "Name": "exp365",
+        "DTE": "365",
+        "Min": "300",
+        "Max": "420"
+      },
+      {
+        "Name": "exp45",
+        "DTE": "45",
+        "Min": "35",
+        "Max": "55"
+      }
+    ],
+    "Legs": [
+      {
+        "Name": "long_call",
+        "Qty": "1",
+        "OptionType": "Call",
+        "ExpirationName": "exp365",
+        "StrikeSelector": {
+          "Min": "75",
+          "Max": "85",
+          "Delta": "80"
+        },
+        "LegGroupId": "0"
+      },
+      {
+        "Name": "short_call",
+        "Qty": "-1",
+        "OptionType": "Call",
+        "ExpirationName": "exp45",
+        "StrikeSelector": {
+          "Min": "25",
+          "Max": "35",
+          "Delta": "30"
+        },
+        "LegGroupId": "0"
+      }
+    ]
+  },
+  "Entry": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "30",
+      "Every": "mon"
+    },
+    "Conditions": [],
+    "VarDefines": {},
+    "AbortConditions": [],
+    "ReentryDays": "1"
+  },
+  "Adjustment": {
+    "Schedule": {
+      "AfterMarketOpenMinutes": "30",
+      "Every": "day"
+    },
+    "ConditionalAdjustments": {
+      "floor(leg_short_call_dte) \u003C= 21 -- roll the short call": {
+        "MoveLegAdjustment": {
+          "LegName": "short_call",
+          "StrikeSelector": {
+            "Min": "25",
+            "Max": "35",
+            "Delta": "30"
+          },
+          "ExpirationName": "roll",
+          "Expirations": [
+            {
+              "Name": "roll",
+              "DTE": "45",
+              "Min": "35",
+              "Max": "55"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Exit": {
+    "Schedule": {
+      "BeforeMarketCloseMinutes": "30",
+      "Every": "day"
+    },
+    "MaxDaysInTrade": "180",
+    "Conditions": []
+  },
+  "Settings": {
+    "Core": {
+      "LegSelectionConstraint": "UniqueInPosition",
+      "ExpirationSelectionConstraint": "AbortOnReuse"
+    },
+    "Sim": {
+      "FillModel": "AtMidPrice",
+      "SlippageAmt": "0",
+      "Commission": {
+        "CommissionModel": "FixedFee",
+        "OptionFee": "1.5"
+      },
+      "PositionMonitor": {
+        "TraceCollectionInterval": "Daily"
+      }
+    }
+  }
+}
